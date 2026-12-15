@@ -17,10 +17,29 @@ leaderboard, streak flames, confetti, and a final podium.
 - Runs as a single process for events — the backend serves the built frontend, so
   everyone just opens one URL on the LAN
 
-**Screenshots**
+## Screenshots
 
-_Add screenshots here: join/avatar screen, host lobby (PIN + QR), a live question,
-the reveal with answer distribution, and the winner podium._
+<p align="center">
+  <img src="screenshots/host-podium.png" alt="Final podium with confetti and the full leaderboard" width="860">
+</p>
+
+### On the big screen (host)
+
+| Lobby: scan the QR code or enter the PIN | Live question with countdown |
+|---|---|
+| ![Host lobby with QR code, game PIN and joined players](screenshots/host-lobby.png) | ![Host showing a question with four colored answers and a timer](screenshots/host-question.png) |
+| **Reveal: how everyone answered** | **Leaderboard with 🔥 streaks** |
+| ![Answer distribution with the correct answer highlighted](screenshots/host-reveal.png) | ![Leaderboard with avatars, scores and streak badges](screenshots/host-leaderboard.png) |
+
+### On players' phones
+
+| Join and pick an avatar | Tap an answer | Instant feedback | Final placement |
+|:---:|:---:|:---:|:---:|
+| <img src="screenshots/player-join.png" alt="Join screen with PIN, name and avatar builder" width="190"> | <img src="screenshots/player-question.png" alt="Phone answer buttons" width="190"> | <img src="screenshots/player-reveal.png" alt="Correct answer with points earned and rank" width="190"> | <img src="screenshots/player-final.png" alt="Final results on the phone" width="190"> |
+
+### Admin: build quizzes and run the game
+
+![Admin quiz list with the three sample quizzes](screenshots/admin-quizzes.png)
 
 ---
 
