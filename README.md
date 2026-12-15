@@ -1,0 +1,153 @@
+# Fun Quiz 🎉
+
+A live, speed-scored quiz app built for the office: one person hosts on a TV,
+everyone else joins from their phone by scanning a QR code, and the game
+plays out in real time — questions, countdowns, answer reveals, a live
+leaderboard, streak flames, confetti, and a final podium.
+
+**Features**
+- Real-time multiplayer quiz over WebSockets (Socket.IO), no player accounts needed
+- Player, host (TV), and admin (quiz builder / game control) surfaces
+- Join by PIN + QR code, pick a fun avatar
+- Live leaderboard with rank changes and 🔥 streak badges for players on a hot streak
+- Confetti + sound effects (mutable) on correct answers and the final podium
+- Results saved after every game (SQLite by default, Postgres optional)
+- Runs as a single process for events — the backend serves the built frontend, so
+  everyone just opens one URL on the LAN
+
+**Screenshots**
+
+_Add screenshots here: join/avatar screen, host lobby (PIN + QR), a live question,
+the reveal with answer distribution, and the winner podium._
+
+---
+
+## Quick start
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) and nothing else.
+
+```bash
+./start.sh
+```
+
+This builds and starts everything, then prints the admin address and passcode. Players join
+from any phone on the same Wi-Fi by scanning the QR code on the host screen. The first run
+takes a few minutes; later ones are quick.
+
+1. Open the **admin** address, enter the passcode, and create a quiz.
+2. Start a game and press **Open Host screen**; put that on the TV.
+3. Everyone scans the QR code, and you start the quiz from the admin page.
+
+Stop it with `docker compose stop`. Your quizzes are kept. `docker compose down -v` also
+deletes them.
+
+**On Windows**, find your computer's IPv4 address with `ipconfig`, then in PowerShell:
+
+```powershell
+$env:HOST_IP = "192.168.1.20"   # your address
+docker compose up -d --build --wait app
+docker compose exec app python -m app.auth   # shows the passcode
+```
+
+Then open `http://<your address>:8000/admin`.
+
+**Phones can't connect?** Check that they are on the same Wi-Fi (not a guest network) and that
+your firewall allows incoming connections on port 8000.
+
+## Development
+
+You need Python 3.12+, [`uv`](https://docs.astral.sh/uv/), and Node.js 22+.
+
+```bash
+./run.sh
+```
+
+This starts the backend (`:8000`, auto-reload) and the Vite dev server (`:5173`), installing
+dependencies if needed. The database is created and updated automatically. Open
+`http://localhost:5173/admin`; the passcode is printed at startup, or run
+`cd backend && uv run python -m app.auth`. Stop both with `Ctrl+C`.
+
+To run without Docker or the dev server, build the site and let the backend serve it:
+
+```bash
+cd frontend && npm ci && npm run build
+cd ../backend && uv run uvicorn app.main:asgi --host 0.0.0.0 --port 8000
+```
+
+### Using Postgres instead of SQLite
+
+SQLite is plenty for a single machine. To use Postgres, set `DATABASE_URL` in `backend/.env`.
+One is bundled:
+
+```bash
+docker compose up -d db
+# DATABASE_URL=postgresql+asyncpg://fun_quiz:fun_quiz@localhost:5433/fun_quiz
+```
+
+## How to play
+
+- **Admin** (`/admin`): create/edit a quiz (title, questions, 4 options each, one correct,
+  per-question time limit and points), then start a game to get a PIN.
+- **Host** (`/host?pin=<PIN>`): the shared screen — shows the lobby with joining players, the
+  live question + countdown, the answer-distribution reveal, the leaderboard between
+  questions, and the final podium. It only displays; advance the game from `/admin`.
+- **Player** (`/`): enter the PIN, pick a name + avatar, then tap an answer each round as fast
+  as you can — speed and correctness both score points. Watch your rank, streak, and final
+  placement.
+
+## Config
+
+All optional. For Docker, put them in a `.env` file next to `docker-compose.yml`; for
+development, in `backend/.env` (see `.env.example`).
+
+- `ADMIN_PASSCODE` — protects `/admin`, the quiz API and game controls. If unset, a random one
+  is generated and kept in the data folder (`changeme` is ignored). Ten wrong attempts within a
+  minute lock that address out until the minute passes.
+- `DATABASE_URL` — defaults to a SQLite file in the data folder.
+- `DATA_DIR` — the data folder. Defaults to `backend/data`, or the `fun_quiz_data` volume in Docker.
+- `HOST_IP` — the address to put in the QR code, if the app can't detect it.
+- `PORT` — Docker only; defaults to `8000`.
+- `default_time_limit_s` (default `12`) and `default_points_max` (default `1000`) — per-quiz
+  defaults for question timing and max points; overridable per question in the quiz editor.
+- Game results (final scores, per-question answers) are saved to the database once a game
+  finishes, so history survives restarts.
+
+## Tests
+
+```bash
+cd backend && uv run pytest
+cd frontend && npm run test -- --run
+```
+
+Backend tests use a temporary SQLite database. Set `TEST_DATABASE_URL` to run them against
+Postgres instead; everything in that database is dropped.
+
+---
+
+## The "Fun Quiz Hour" hosting playbook
+
+Turn this into a recurring office tradition:
+
+- **Cadence**: a standing Friday-afternoon slot (30 minutes), same time every week.
+- **Themes**: rotate through company trivia, movies/music, guess-the-baby-photo, and
+  two-truths-and-a-lie. Mix it up so it stays fresh.
+- **Format**: ~15–20 questions at ~12 seconds each keeps it snappy — long enough to think,
+  short enough to stay energetic.
+- **Prizes**: small prizes (coffee vouchers, snacks, bragging rights) for the top 3 on the
+  podium.
+- **Continuity**: last week's winner picks next week's theme — keeps ownership rotating and
+  gives everyone a reason to come back.
+- **Setup on the day**: project `/host` on the meeting-room TV, run
+  `./start.sh`, and post the QR code (or the join URL + PIN) in the team chat a couple minutes before
+  kickoff so latecomers can jump in.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE). Free to use, modify, and share.
+
+## Credits
+
+- Avatars: [DiceBear](https://www.dicebear.com/) "Avataaars" style, based on Avataaars by Pablo Stanley
+- Fonts: [Inter](https://rsms.me/inter/) and Cormorant Garamond via Google Fonts (SIL Open Font License)

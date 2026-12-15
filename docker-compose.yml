@@ -1,0 +1,38 @@
+services:
+  app:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      ADMIN_PASSCODE: ${ADMIN_PASSCODE:-}
+      # This computer's Wi-Fi address, for the QR code. start.sh fills it in;
+      # a container can't find it by itself.
+      HOST_IP: ${HOST_IP:-}
+      # Empty means SQLite, stored in the volume below.
+      DATABASE_URL: ${DATABASE_URL:-}
+    volumes:
+      - fun_quiz_data:/data
+
+  # Optional: only starts when asked for, with `docker compose up -d db`.
+  db:
+    profiles: ["postgres"]
+    image: postgres:16
+    environment:
+      POSTGRES_USER: fun_quiz
+      POSTGRES_PASSWORD: fun_quiz
+      POSTGRES_DB: fun_quiz
+    ports:
+      - "5433:5432"
+    volumes:
+      - fun_quiz_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fun_quiz -d fun_quiz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  fun_quiz_data:
+  fun_quiz_pgdata:

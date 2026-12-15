@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  /* Soft-shadow defined once, reused by every card/modal/raised surface. */
+  --luxury-shadow: 0 1px 2px rgba(30, 30, 30, 0.04), 0 8px 24px -12px rgba(30, 30, 30, 0.1);
+  --luxury-shadow-lift: 0 10px 40px -16px rgba(30, 30, 30, 0.3);
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-brand-bg text-brand-text-primary font-sans antialiased; }
+
+/* Reaction emoji still appear for viewers who ask for less motion — they just
+   hold position and fade instead of travelling up the screen. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-up {
+    animation: none;
+    opacity: 1;
+    transform: translateY(-12vh);
+  }
+}
+
+/* Editorial serif for display headings; `font-serif` opts anything else in. */
+h1, h2, h3 { font-family: theme("fontFamily.serif"); }
+
+@layer components {
+  /* Raised surfaces. `luxury-shadow` is the single soft-shadow utility — never
+     repeat a box-shadow string in a component. */
+  .luxury-shadow { box-shadow: var(--luxury-shadow); }
+  .luxury-shadow-lift { box-shadow: var(--luxury-shadow-lift); }
+
+  /* Card/modal surface. Padding is left to the caller (p-6 default, p-5 for
+     smaller stat/KPI cards) so one recipe covers both. */
+  .card {
+    @apply rounded-2xl border border-brand-stroke-secondary bg-brand-card-bg;
+    box-shadow: var(--luxury-shadow);
+  }
+
+  /* Small uppercase label above a heading or field. */
+  .label-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand-text-secondary font-sans;
+  }
+
+  /* Section divider under a card/section heading — keep this one value. */
+  .section-divider { @apply mb-4 border-b border-brand-stroke-secondary pb-4; }
+
+  /* Gold halo for the "this is the correct answer" moment. Derived from the
+     accent token rather than a hardcoded rgba() in a component. */
+  .gold-glow { box-shadow: 0 0 24px theme("colors.brand.stroke" / 55%); }
+
+  /* Canonical status pill base — pair with a semantic bg/text via <StatusPill>. */
+  .status-pill {
+    @apply inline-block rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider lg:text-[12px];
+  }
+
+  /* Button recipes. Colour/shape/motion only — callers add their own padding
+     and text size. Defined here so the three variants exist once each rather
+     than as seven near-identical class strings across features.
+     Filled buttons use `stroke-dark`, not `stroke`: white on #C28207 is 3.2:1,
+     below AA for label text. `brightness-110` warms it toward the accent gold
+     on hover while staying above 4.5:1. */
+  .btn-base {
+    @apply rounded-xl font-sans font-semibold transition active:scale-95 disabled:opacity-40;
+  }
+  .btn-primary { @apply btn-base bg-brand-stroke-dark text-white luxury-shadow hover:brightness-110; }
+  .btn-secondary {
+    @apply btn-base border border-brand-stroke-secondary bg-brand-header-bg text-brand-text-primary hover:border-brand-stroke;
+  }
+  .btn-danger {
+    @apply btn-base border border-brand-error/40 bg-brand-card-bg text-brand-error hover:border-brand-error;
+  }
+
+  /* Slim horizontal scrollbar. Kept visible rather than hidden so an
+     overflowing row advertises that there is more to scroll to. */
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: theme("colors.brand.stroke-secondary") transparent;
+  }
+  .scroll-slim::-webkit-scrollbar { height: 4px; }
+  .scroll-slim::-webkit-scrollbar-track { background: transparent; }
+  .scroll-slim::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: theme("colors.brand.stroke-secondary");
+  }
+
+  /* Text/number/select field. Padding and text size stay with the caller. */
+  .input-field {
+    @apply rounded-xl border border-brand-stroke-secondary bg-brand-card-bg font-sans text-brand-text-primary
+           placeholder:text-brand-text-muted focus:border-brand-stroke focus:outline-none focus:ring-2 focus:ring-brand-stroke/40;
+  }
+}
