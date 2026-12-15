@@ -12,6 +12,8 @@ services:
       HOST_IP: ${HOST_IP:-}
       # Empty means SQLite, stored in the volume below.
       DATABASE_URL: ${DATABASE_URL:-}
+      # Add the sample quizzes on first start. Set to false for an empty start.
+      SEED_SAMPLE_QUIZZES: ${SEED_SAMPLE_QUIZZES:-true}
     volumes:
       - fun_quiz_data:/data
 

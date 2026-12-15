@@ -57,6 +57,15 @@ class Option(Base):
     question: Mapped["Question"] = relationship(back_populates="options")
 
 
+class AppMeta(Base):
+    """Small key/value facts about this install, such as one-time setup already done."""
+
+    __tablename__ = "app_meta"
+
+    key: Mapped[str] = mapped_column(String(100), primary_key=True)
+    value: Mapped[str] = mapped_column(String(500), default="")
+
+
 class Game(Base):
     __tablename__ = "games"
 

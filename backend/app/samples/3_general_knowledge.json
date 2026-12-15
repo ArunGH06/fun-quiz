@@ -1,0 +1,98 @@
+{
+  "title": "🧠 General Knowledge (sample)",
+  "description": "A sample quiz to get you started: 10 questions on science, nature, and art. Play it, edit it, or delete it.",
+  "default_time_limit_s": 12,
+  "default_points_max": 1000,
+  "questions": [
+    {
+      "text": "Which is the largest planet in our solar system?",
+      "options": [
+        {"text": "Saturn", "is_correct": false},
+        {"text": "Jupiter", "is_correct": true},
+        {"text": "Neptune", "is_correct": false},
+        {"text": "Earth", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the chemical symbol for gold?",
+      "options": [
+        {"text": "Ag", "is_correct": false},
+        {"text": "Gd", "is_correct": false},
+        {"text": "Au", "is_correct": true},
+        {"text": "Go", "is_correct": false}
+      ]
+    },
+    {
+      "text": "Which is the largest ocean on Earth?",
+      "options": [
+        {"text": "Pacific Ocean", "is_correct": true},
+        {"text": "Atlantic Ocean", "is_correct": false},
+        {"text": "Indian Ocean", "is_correct": false},
+        {"text": "Arctic Ocean", "is_correct": false}
+      ]
+    },
+    {
+      "text": "Who painted the Mona Lisa?",
+      "options": [
+        {"text": "Michelangelo", "is_correct": false},
+        {"text": "Raphael", "is_correct": false},
+        {"text": "Vincent van Gogh", "is_correct": false},
+        {"text": "Leonardo da Vinci", "is_correct": true}
+      ]
+    },
+    {
+      "text": "How many bones are in the adult human body?",
+      "options": [
+        {"text": "186", "is_correct": false},
+        {"text": "206", "is_correct": true},
+        {"text": "212", "is_correct": false},
+        {"text": "250", "is_correct": false}
+      ]
+    },
+    {
+      "text": "Which gas do plants take in from the air to make their food?",
+      "options": [
+        {"text": "Oxygen", "is_correct": false},
+        {"text": "Nitrogen", "is_correct": false},
+        {"text": "Carbon dioxide", "is_correct": true},
+        {"text": "Hydrogen", "is_correct": false}
+      ]
+    },
+    {
+      "text": "Which planet is known as the Red Planet?",
+      "options": [
+        {"text": "Mars", "is_correct": true},
+        {"text": "Venus", "is_correct": false},
+        {"text": "Jupiter", "is_correct": false},
+        {"text": "Mercury", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the fastest land animal?",
+      "options": [
+        {"text": "Lion", "is_correct": false},
+        {"text": "Horse", "is_correct": false},
+        {"text": "Greyhound", "is_correct": false},
+        {"text": "Cheetah", "is_correct": true}
+      ]
+    },
+    {
+      "text": "How many sides does a hexagon have?",
+      "options": [
+        {"text": "5", "is_correct": false},
+        {"text": "6", "is_correct": true},
+        {"text": "7", "is_correct": false},
+        {"text": "8", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the tallest mountain above sea level?",
+      "options": [
+        {"text": "K2", "is_correct": false},
+        {"text": "Kilimanjaro", "is_correct": false},
+        {"text": "Mount Everest", "is_correct": true},
+        {"text": "Mont Blanc", "is_correct": false}
+      ]
+    }
+  ]
+}

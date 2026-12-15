@@ -10,10 +10,11 @@ from fastapi.staticfiles import StaticFiles
 
 from app.auth import announce_passcode, require_admin
 from app.config import get_settings
-from app.db import dispose_engine
+from app.db import dispose_engine, get_session_factory
 from app.live.sockets import sio
 from app.migrate import upgrade_database
 from app.routers import games, quizzes
+from app.samples import seed_sample_quizzes
 
 _DIST = Path(__file__).resolve().parent.parent.parent / "frontend" / "dist"
 
@@ -35,6 +36,8 @@ def _lan_ip() -> str:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await asyncio.to_thread(upgrade_database)
+    async with get_session_factory()() as session:
+        await seed_sample_quizzes(session, get_settings().seed_sample_quizzes)
     announce_passcode()
     yield
     await dispose_engine()

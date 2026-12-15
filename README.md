@@ -12,6 +12,8 @@ leaderboard, streak flames, confetti, and a final podium.
 - Live leaderboard with rank changes and 🔥 streak badges for players on a hot streak
 - Confetti + sound effects (mutable) on correct answers and the final podium
 - Results saved after every game (SQLite by default, Postgres optional)
+- Ready to play: comes with three sample quizzes — 🏏 Cricket Classics (10 questions),
+  🌍 World Capitals (20), and 🧠 General Knowledge (10)
 - Runs as a single process for events — the backend serves the built frontend, so
   everyone just opens one URL on the LAN
 
@@ -34,7 +36,8 @@ This builds and starts everything, then prints the admin address and passcode. P
 from any phone on the same Wi-Fi by scanning the QR code on the host screen. The first run
 takes a few minutes; later ones are quick.
 
-1. Open the **admin** address, enter the passcode, and create a quiz.
+1. Open the **admin** address and enter the passcode. Three sample quizzes are ready to play,
+   or create your own.
 2. Start a game and press **Open Host screen**; put that on the TV.
 3. Everyone scans the QR code, and you start the quiz from the admin page.
 
@@ -84,6 +87,14 @@ docker compose up -d db
 # DATABASE_URL=postgresql+asyncpg://fun_quiz:fun_quiz@localhost:5433/fun_quiz
 ```
 
+## Sample quizzes
+
+The samples live in [`backend/app/samples/`](backend/app/samples/), one JSON file per quiz, in
+the same format the quiz API accepts. To add a new theme, drop in another file (they are added
+in file-name order). Each question needs exactly 4 options with one marked correct. Pick facts
+that won't go out of date, and write the questions yourself rather than copying a quiz site.
+New sample files only reach new databases.
+
 ## How to play
 
 - **Admin** (`/admin`): create/edit a quiz (title, questions, 4 options each, one correct,
@@ -106,6 +117,9 @@ development, in `backend/.env` (see `.env.example`).
 - `DATABASE_URL` — defaults to a SQLite file in the data folder.
 - `DATA_DIR` — the data folder. Defaults to `backend/data`, or the `fun_quiz_data` volume in Docker.
 - `HOST_IP` — the address to put in the QR code, if the app can't detect it.
+- `SEED_SAMPLE_QUIZZES` — defaults to `true`: the first start on a new database adds the
+  sample quizzes. They are added only once, so any you delete stay deleted, and a database
+  that already has quizzes never gets them. Set to `false` to start empty.
 - `PORT` — Docker only; defaults to `8000`.
 - `default_time_limit_s` (default `12`) and `default_points_max` (default `1000`) — per-quiz
   defaults for question timing and max points; overridable per question in the quiz editor.

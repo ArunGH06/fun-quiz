@@ -14,7 +14,7 @@ router = APIRouter(
 )
 
 
-def _build_quiz(payload: QuizIn) -> Quiz:
+def build_quiz(payload: QuizIn) -> Quiz:
     quiz = Quiz(
         title=payload.title,
         description=payload.description,
@@ -48,7 +48,7 @@ async def _load_full(session: AsyncSession, quiz_id: int) -> Quiz | None:
 
 @router.post("", status_code=status.HTTP_201_CREATED, response_model=QuizOut)
 async def create_quiz(payload: QuizIn, session: AsyncSession = Depends(get_session)):
-    quiz = _build_quiz(payload)
+    quiz = build_quiz(payload)
     session.add(quiz)
     await session.commit()
     return await _load_full(session, quiz.id)
@@ -94,12 +94,12 @@ async def update_quiz(
     quiz.default_time_limit_s = payload.default_time_limit_s
     quiz.default_points_max = payload.default_points_max
     # Replace questions wholesale (cascade delete-orphan removes the old ones).
-    # _build_quiz parents the new Question/Option objects under a transient
+    # build_quiz parents the new Question/Option objects under a transient
     # Quiz; detach them from it before re-parenting onto the persistent
     # `quiz`, otherwise SQLAlchemy's save-update cascade can still reach the
     # transient Quiz through the stale back-populated `Question.quiz` link
     # and insert it as a bogus extra row.
-    rebuilt = _build_quiz(payload)
+    rebuilt = build_quiz(payload)
     new_questions = list(rebuilt.questions)
     for question in new_questions:
         question.quiz = None

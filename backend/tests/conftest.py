@@ -9,6 +9,9 @@ _tmp = tempfile.TemporaryDirectory()
 os.environ["DATA_DIR"] = _tmp.name
 os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL", "")
 os.environ["ADMIN_PASSCODE"] = "test-passcode"
+# Tests that start the whole app expect an empty database; test_samples.py
+# turns sample seeding on where it needs it.
+os.environ["SEED_SAMPLE_QUIZZES"] = "false"
 
 import pytest
 from httpx import ASGITransport, AsyncClient

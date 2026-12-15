@@ -1,0 +1,188 @@
+{
+  "title": "🌍 World Capitals (sample)",
+  "description": "A sample quiz to get you started: 20 questions on capital cities around the world. Play it, edit it, or delete it.",
+  "default_time_limit_s": 10,
+  "default_points_max": 1000,
+  "questions": [
+    {
+      "text": "What is the capital of Australia?",
+      "options": [
+        {"text": "Sydney", "is_correct": false},
+        {"text": "Canberra", "is_correct": true},
+        {"text": "Melbourne", "is_correct": false},
+        {"text": "Perth", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of Canada?",
+      "options": [
+        {"text": "Toronto", "is_correct": false},
+        {"text": "Vancouver", "is_correct": false},
+        {"text": "Ottawa", "is_correct": true},
+        {"text": "Montreal", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of India?",
+      "options": [
+        {"text": "New Delhi", "is_correct": true},
+        {"text": "Mumbai", "is_correct": false},
+        {"text": "Kolkata", "is_correct": false},
+        {"text": "Bengaluru", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of Japan?",
+      "options": [
+        {"text": "Osaka", "is_correct": false},
+        {"text": "Kyoto", "is_correct": false},
+        {"text": "Hiroshima", "is_correct": false},
+        {"text": "Tokyo", "is_correct": true}
+      ]
+    },
+    {
+      "text": "What is the capital of Brazil?",
+      "options": [
+        {"text": "Rio de Janeiro", "is_correct": false},
+        {"text": "Brasília", "is_correct": true},
+        {"text": "São Paulo", "is_correct": false},
+        {"text": "Salvador", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of Turkey (Türkiye)?",
+      "options": [
+        {"text": "Istanbul", "is_correct": false},
+        {"text": "Izmir", "is_correct": false},
+        {"text": "Ankara", "is_correct": true},
+        {"text": "Antalya", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of Egypt?",
+      "options": [
+        {"text": "Cairo", "is_correct": true},
+        {"text": "Alexandria", "is_correct": false},
+        {"text": "Giza", "is_correct": false},
+        {"text": "Luxor", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of Germany?",
+      "options": [
+        {"text": "Munich", "is_correct": false},
+        {"text": "Frankfurt", "is_correct": false},
+        {"text": "Hamburg", "is_correct": false},
+        {"text": "Berlin", "is_correct": true}
+      ]
+    },
+    {
+      "text": "What is the capital of Spain?",
+      "options": [
+        {"text": "Barcelona", "is_correct": false},
+        {"text": "Madrid", "is_correct": true},
+        {"text": "Seville", "is_correct": false},
+        {"text": "Valencia", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of Kenya?",
+      "options": [
+        {"text": "Mombasa", "is_correct": false},
+        {"text": "Kisumu", "is_correct": false},
+        {"text": "Nairobi", "is_correct": true},
+        {"text": "Nakuru", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of Argentina?",
+      "options": [
+        {"text": "Buenos Aires", "is_correct": true},
+        {"text": "Córdoba", "is_correct": false},
+        {"text": "Rosario", "is_correct": false},
+        {"text": "Mendoza", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of Nigeria?",
+      "options": [
+        {"text": "Lagos", "is_correct": false},
+        {"text": "Kano", "is_correct": false},
+        {"text": "Ibadan", "is_correct": false},
+        {"text": "Abuja", "is_correct": true}
+      ]
+    },
+    {
+      "text": "What is the capital of Pakistan?",
+      "options": [
+        {"text": "Karachi", "is_correct": false},
+        {"text": "Islamabad", "is_correct": true},
+        {"text": "Lahore", "is_correct": false},
+        {"text": "Peshawar", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of New Zealand?",
+      "options": [
+        {"text": "Auckland", "is_correct": false},
+        {"text": "Christchurch", "is_correct": false},
+        {"text": "Wellington", "is_correct": true},
+        {"text": "Queenstown", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of Switzerland?",
+      "options": [
+        {"text": "Bern", "is_correct": true},
+        {"text": "Zurich", "is_correct": false},
+        {"text": "Geneva", "is_correct": false},
+        {"text": "Basel", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of Vietnam?",
+      "options": [
+        {"text": "Ho Chi Minh City", "is_correct": false},
+        {"text": "Da Nang", "is_correct": false},
+        {"text": "Hue", "is_correct": false},
+        {"text": "Hanoi", "is_correct": true}
+      ]
+    },
+    {
+      "text": "What is the capital of Morocco?",
+      "options": [
+        {"text": "Casablanca", "is_correct": false},
+        {"text": "Rabat", "is_correct": true},
+        {"text": "Marrakesh", "is_correct": false},
+        {"text": "Fez", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of Mexico?",
+      "options": [
+        {"text": "Guadalajara", "is_correct": false},
+        {"text": "Monterrey", "is_correct": false},
+        {"text": "Mexico City", "is_correct": true},
+        {"text": "Cancún", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of South Korea?",
+      "options": [
+        {"text": "Seoul", "is_correct": true},
+        {"text": "Busan", "is_correct": false},
+        {"text": "Incheon", "is_correct": false},
+        {"text": "Daegu", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What is the capital of Norway?",
+      "options": [
+        {"text": "Bergen", "is_correct": false},
+        {"text": "Trondheim", "is_correct": false},
+        {"text": "Stavanger", "is_correct": false},
+        {"text": "Oslo", "is_correct": true}
+      ]
+    }
+  ]
+}

@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     admin_passcode: str = ""
     # Address phones should use, when the app can't work it out (e.g. in Docker).
     host_ip: str = ""
+    # Add the bundled sample quizzes the first time the app starts on a new database.
+    seed_sample_quizzes: bool = True
 
     def model_post_init(self, _context) -> None:
         self.data_dir.mkdir(parents=True, exist_ok=True)

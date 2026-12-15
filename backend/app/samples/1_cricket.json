@@ -1,0 +1,98 @@
+{
+  "title": "🏏 Cricket Classics (sample)",
+  "description": "A sample quiz to get you started: 10 questions on cricket history and rules. Play it, edit it, or delete it.",
+  "default_time_limit_s": 15,
+  "default_points_max": 1000,
+  "questions": [
+    {
+      "text": "How many players does each team have on the field in a cricket match?",
+      "options": [
+        {"text": "9", "is_correct": false},
+        {"text": "10", "is_correct": false},
+        {"text": "11", "is_correct": true},
+        {"text": "12", "is_correct": false}
+      ]
+    },
+    {
+      "text": "How many legal balls make up a standard over?",
+      "options": [
+        {"text": "6", "is_correct": true},
+        {"text": "5", "is_correct": false},
+        {"text": "8", "is_correct": false},
+        {"text": "10", "is_correct": false}
+      ]
+    },
+    {
+      "text": "What does LBW stand for?",
+      "options": [
+        {"text": "Long Ball Wide", "is_correct": false},
+        {"text": "Leg Behind Wicket", "is_correct": false},
+        {"text": "Left Bat Wicket", "is_correct": false},
+        {"text": "Leg Before Wicket", "is_correct": true}
+      ]
+    },
+    {
+      "text": "How long is a cricket pitch, from stumps to stumps?",
+      "options": [
+        {"text": "18 yards", "is_correct": false},
+        {"text": "22 yards", "is_correct": true},
+        {"text": "20 yards", "is_correct": false},
+        {"text": "25 yards", "is_correct": false}
+      ]
+    },
+    {
+      "text": "The Ashes is a Test series played between which two countries?",
+      "options": [
+        {"text": "India and Pakistan", "is_correct": false},
+        {"text": "England and New Zealand", "is_correct": false},
+        {"text": "England and Australia", "is_correct": true},
+        {"text": "Australia and South Africa", "is_correct": false}
+      ]
+    },
+    {
+      "text": "Which team won the first men's Cricket World Cup in 1975?",
+      "options": [
+        {"text": "West Indies", "is_correct": true},
+        {"text": "Australia", "is_correct": false},
+        {"text": "England", "is_correct": false},
+        {"text": "India", "is_correct": false}
+      ]
+    },
+    {
+      "text": "Who captained India to their first World Cup title in 1983?",
+      "options": [
+        {"text": "Sunil Gavaskar", "is_correct": false},
+        {"text": "Mohinder Amarnath", "is_correct": false},
+        {"text": "Ravi Shastri", "is_correct": false},
+        {"text": "Kapil Dev", "is_correct": true}
+      ]
+    },
+    {
+      "text": "Which team won the first men's T20 World Cup in 2007?",
+      "options": [
+        {"text": "Pakistan", "is_correct": false},
+        {"text": "India", "is_correct": true},
+        {"text": "Sri Lanka", "is_correct": false},
+        {"text": "Australia", "is_correct": false}
+      ]
+    },
+    {
+      "text": "Who was the first player to score 100 international centuries?",
+      "options": [
+        {"text": "Ricky Ponting", "is_correct": false},
+        {"text": "Brian Lara", "is_correct": false},
+        {"text": "Sachin Tendulkar", "is_correct": true},
+        {"text": "Jacques Kallis", "is_correct": false}
+      ]
+    },
+    {
+      "text": "Sir Don Bradman's famous career Test batting average was…",
+      "options": [
+        {"text": "99.94", "is_correct": true},
+        {"text": "100.00", "is_correct": false},
+        {"text": "89.94", "is_correct": false},
+        {"text": "95.14", "is_correct": false}
+      ]
+    }
+  ]
+}
