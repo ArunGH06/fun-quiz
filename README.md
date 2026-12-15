@@ -47,8 +47,16 @@ leaderboard, streak flames, confetti, and a final podium.
 
 You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) and nothing else.
 
+On **Mac or Linux**:
+
 ```bash
 ./start.sh
+```
+
+On **Windows**, in PowerShell from the project folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\start.ps1
 ```
 
 This builds and starts everything, then prints the admin address and passcode. Players join
@@ -63,18 +71,31 @@ takes a few minutes; later ones are quick.
 Stop it with `docker compose stop`. Your quizzes are kept. `docker compose down -v` also
 deletes them.
 
-**On Windows**, find your computer's IPv4 address with `ipconfig`, then in PowerShell:
-
-```powershell
-$env:HOST_IP = "192.168.1.20"   # your address
-docker compose up -d --build --wait app
-docker compose exec app python -m app.auth   # shows the passcode
-```
-
-Then open `http://<your address>:8000/admin`.
+**Port 8000 already in use?** Pick another one: `PORT=8010 ./start.sh`, or on Windows
+`$env:PORT = "8010"; .\start.ps1`.
 
 **Phones can't connect?** Check that they are on the same Wi-Fi (not a guest network) and that
 your firewall allows incoming connections on port 8000.
+
+### Admin passcode
+
+The first start creates a random passcode, and the start scripts print it. It stays the same
+across restarts. To see it again at any time:
+
+```bash
+docker compose exec app python -m app.auth
+```
+
+**To choose your own**, create a file named `.env` next to `docker-compose.yml`:
+
+```
+ADMIN_PASSCODE=pick-something-hard-to-guess
+```
+
+Then run the start script again. The `.env` file is already ignored by git, so the passcode
+won't be committed. Choose something players can't guess: they are on the same Wi-Fi as the
+admin page, and anyone with the passcode can see the answers, control the game and edit
+quizzes. Common defaults like `changeme` are refused.
 
 ## Development
 
